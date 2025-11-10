@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-doc-parser"
+version = "0.1.0"
+description = "Local PDF -> HTML/JSON parser using a local Qwen3-VL model via Ollama"
+readme = "README.md"
+license = "MIT"
+authors = [ {name = "Pedro Zaterka", email = "pedrozaterka@gmail.com"} ]
+requires-python = ">=3.11"
+dependencies = [
+  "ollama",
+  "PyMuPDF",
+  "Pillow",
+  "tqdm"
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.0.261"]
+
+[tool.ruff]
+line-length = 88
+lint.ignore = ["E203"]
+
+[tool.setuptools.packages.find]
+include = ["local_doc_parser*"]
+
+[project.scripts]
+pdf-to-html = "local_doc_parser.cli:pdf_to_html"
+pdf-to-json = "local_doc_parser.cli:pdf_to_json"

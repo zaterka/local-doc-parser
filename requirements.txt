@@ -1,0 +1,4 @@
+ollama
+PyMuPDF
+Pillow
+tqdm
